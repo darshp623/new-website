@@ -22,7 +22,7 @@ const Hero = () => {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="text-text-secondary text-lg mb-2"
           >
-            Hello, I'm
+            Hello, I&apos;m
           </motion.p>
           
           <motion.h1

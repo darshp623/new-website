@@ -1,10 +1,9 @@
 "use client";
 import { cn } from "@/app/lib/utils";
-import React, {
+import {
   useState,
   useEffect,
   useRef,
-  RefObject,
   useCallback,
 } from "react";
 // pulled from shadcn/ui's stars-background.tsx
@@ -25,17 +24,16 @@ interface StarBackgroundProps {
   className?: string;
 }
 
-export const StarsBackground: React.FC<StarBackgroundProps> = ({
+export function StarsBackground({
   starDensity = 0.00015,
   allStarsTwinkle = true,
   twinkleProbability = 0.7,
   minTwinkleSpeed = 0.5,
   maxTwinkleSpeed = 1,
   className,
-}) => {
+}: StarBackgroundProps) {
   const [stars, setStars] = useState<StarProps[]>([]);
-  const canvasRef: RefObject<HTMLCanvasElement> =
-    useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const generateStars = useCallback(
     (width: number, height: number): StarProps[] => {
@@ -82,13 +80,14 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
     updateStars();
 
     const resizeObserver = new ResizeObserver(updateStars);
-    if (canvasRef.current) {
-      resizeObserver.observe(canvasRef.current);
+    const canvas = canvasRef.current;
+    if (canvas) {
+      resizeObserver.observe(canvas);
     }
 
     return () => {
-      if (canvasRef.current) {
-        resizeObserver.unobserve(canvasRef.current);
+      if (canvas) {
+        resizeObserver.unobserve(canvas);
       }
     };
   }, [
@@ -112,16 +111,16 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
     const render = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       stars.forEach((star) => {
+        const opacity =
+          star.twinkleSpeed !== null
+            ? 0.5 +
+              Math.abs(Math.sin((Date.now() * 0.001) / star.twinkleSpeed) * 0.5)
+            : star.opacity;
+
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
         ctx.fill();
-
-        if (star.twinkleSpeed !== null) {
-          star.opacity =
-            0.5 +
-            Math.abs(Math.sin((Date.now() * 0.001) / star.twinkleSpeed) * 0.5);
-        }
       });
 
       animationFrameId = requestAnimationFrame(render);
@@ -140,4 +139,4 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
       className={cn("h-full w-full absolute inset-0", className)}
     />
   );
-};
+}

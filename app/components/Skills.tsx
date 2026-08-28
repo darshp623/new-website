@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { 
   FiCode, 
@@ -14,7 +15,7 @@ import {
 interface Skill {
   name: string;
   level: 'Beginner' | 'Intermediate' | 'Experienced';
-  icon: React.ReactNode;
+  icon: ReactNode;
 }
 
 const skills: Record<string, Skill[]> = {

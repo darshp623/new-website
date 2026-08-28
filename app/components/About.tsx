@@ -94,7 +94,7 @@ const About = () => {
             >
               <p className="text-text-primary mb-4 leading-relaxed">
                 I am a current senior at the University of Maryland, Baltimore County. 
-                On May 21st 2026, I will *hopefully* be graduating with a Bachelor's of Science in Computer Science,
+                On May 21st 2026, I will *hopefully* be graduating with a Bachelor&apos;s of Science in Computer Science,
                 with a focused track in AI/Machine Learning, with Cum Laude honors.
               </p>
               <p className="text-text-primary leading-relaxed">

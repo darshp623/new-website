@@ -1,25 +1,9 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue } from 'framer-motion';
 import { Code } from 'lucide-react';
 // pulled a bunch from youtube tutorial on a cursor-trail, kind of just experiementing with it
-interface Note {
-  id: number;
-  x: number;
-  y: number;
-  time: number;
-  speed: number;
-  acceleration: number;
-  velocity: { x: number; y: number };
-  icon: any;
-  color: string;
-  size: number;
-  rotation: number;
-  scale: number;
-  life: number;
-  decay: number;
-}
 interface Particle {
   id: number;
   x: number;
@@ -33,29 +17,19 @@ interface Particle {
   type: string;
   rotation: number;
 }
-interface Wave {
-  id: number;
-  x: number;
-  y: number;
-  radius: number;
-  maxRadius: number;
-  speed: number;
-  opacity: number;
-  color: string;
-  thickness: number;
-}
 
 export default function CursorTrail() {
   const [particles, setParticles] = useState<Particle[]>([]);
   const [isDesktop, setIsDesktop] = useState(true);
   const [isEnabled, setIsEnabled] = useState(true);
+  const cursorLeft = useMotionValue(-100);
+  const cursorTop = useMotionValue(-100);
 
   // for position tracking
   const rawPos = useRef({ x: 0, y: 0 });
   const displayPos = useRef({ x: 0, y: 0 });
   const velocity = useRef({ x: 0, y: 0 });
   const lastPos = useRef({ x: 0, y: 0 });
-  const acceleration = useRef({ x: 0, y: 0 });
 
   const particleId = useRef(0);
   
@@ -82,10 +56,7 @@ export default function CursorTrail() {
         // calc velocity and acceleration
         const newVx = newX - lastPos.current.x;
         const newVy = newY - lastPos.current.y;
-        
-        acceleration.current.x = newVx - velocity.current.x;
-        acceleration.current.y = newVy - velocity.current.y;
-        
+
         velocity.current.x = newVx;
         velocity.current.y = newVy;
         
@@ -103,10 +74,7 @@ export default function CursorTrail() {
       
       const newVx = newX - lastPos.current.x;
       const newVy = newY - lastPos.current.y;
-      
-      acceleration.current.x = newVx - velocity.current.x;
-      acceleration.current.y = newVy - velocity.current.y;
-      
+
       velocity.current.x = newVx;
       velocity.current.y = newVy;
       
@@ -128,26 +96,24 @@ export default function CursorTrail() {
   // animation loop w/ tech icons
   useEffect(() => {
     let frameId: number;
-    let time = 0;
 
       
     const loop = () => {
       if(isEnabled && isDesktop) {
-        time += 0.016;
-        
         // physics to display position
         const dx = rawPos.current.x - displayPos.current.x;
         const dy = rawPos.current.y - displayPos.current.y;
         
         displayPos.current.x += dx * SMOOTHING_FACTOR;
         displayPos.current.y += dy * SMOOTHING_FACTOR;
+        cursorLeft.set(displayPos.current.x - 16);
+        cursorTop.set(displayPos.current.y - 16);
         
         // decay velocity
         velocity.current.x *= VELOCITY_DECAY;
         velocity.current.y *= VELOCITY_DECAY;
         
         const speed = Math.sqrt(velocity.current.x ** 2 + velocity.current.y ** 2);
-        const accel = Math.sqrt(acceleration.current.x ** 2 + acceleration.current.y ** 2);
 
         // enhanced particle generation
         if(speed > 2) {
@@ -185,7 +151,7 @@ export default function CursorTrail() {
     
     frameId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frameId);
-  }, [isDesktop, isEnabled]);
+  }, [cursorLeft, cursorTop, isDesktop, isEnabled]);
 
   if(!isDesktop) return null;
 
@@ -237,8 +203,8 @@ export default function CursorTrail() {
             <motion.div
               className="absolute w-8 h-8 pointer-events-none"
               style={{
-                left: displayPos.current.x - 16,
-                top: displayPos.current.y - 16,
+                left: cursorLeft,
+                top: cursorTop,
               }}
               animate={{
                 scale: [1, 1.2, 1],

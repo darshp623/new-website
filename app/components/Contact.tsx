@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { ChangeEvent, SubmitEvent } from 'react';
 import { motion } from 'framer-motion';
 import { FiMail, FiLinkedin, FiGithub, FiSend } from 'react-icons/fi';
 
@@ -15,12 +16,12 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<null | 'success' | 'error'>(null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
 
@@ -64,9 +65,9 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h3 className="text-2xl font-bold mb-6">Let's Connect</h3>
+          <h3 className="text-2xl font-bold mb-6">Let&apos;s Connect</h3>
           <p className="text-text-secondary mb-8 leading-relaxed">
-            Feel free to reach out! Whether you have a question, project inquiry, or just want to say hello, I'd love to hear from you.
+            Feel free to reach out! Whether you have a question, project inquiry, or just want to say hello, I&apos;d love to hear from you.
           </p>
 
           <div className="space-y-6">
@@ -168,8 +169,9 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-primary text-background-dark py-3 px-6 rounded-lg w-full flex justify-center"
+                className="bg-primary text-background-dark py-3 px-6 rounded-lg w-full flex items-center justify-center gap-2"
               >
+                {!isSubmitting && <FiSend aria-hidden="true" />}
                 {isSubmitting ? 'Sending...' : 'Send Message'}
               </button>
               
