@@ -91,8 +91,8 @@ const experiences = [
     period: 'Apr 2026 - Present · 1 mos',
     image: '/unison.jpg',
     description: [
-      'Joining Bidscale Team at Unison as a remote Full-Time Software Engineer!',
-      'Starting June 8th, stay tuned!!! :D',
+      'Working on Bidscale Team at Unison as a remote Full-Time Software Engineer.',
+      'Focusing on Frontend development, building impactful web and software experiences for Bidscale users.',
     ],
     links: {
       website: 'https://unisonglobal.com',

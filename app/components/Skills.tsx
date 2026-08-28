@@ -20,18 +20,18 @@ interface Skill {
 
 const skills: Record<string, Skill[]> = {
   'Languages & Tools': [
+    { name: 'TypeScript', level: 'Experienced', icon: <FiLayers /> },
+    { name: 'GraphQL', level: 'Experienced', icon: <FiLayers /> },
     { name: 'Python', level: 'Experienced', icon: <FiCode /> },
     { name: 'C#', level: 'Intermediate', icon: <FiCode /> },
     { name: 'MySQL', level: 'Intermediate', icon: <FiCode /> },
     { name: 'HTML/CSS', level: 'Intermediate', icon: <FiLayout /> },
     { name: 'JavaScript', level: 'Intermediate', icon: <FiCode /> },
     { name: 'C++', level: 'Intermediate', icon: <FiCode /> },
-    { name: 'TypeScript', level: 'Intermediate', icon: <FiLayers /> },
-    { name: 'Java', level: 'Beginner', icon: <FiDatabase /> },
   ],
   'Frameworks & Cloud': [
     { name: 'AWS Cloud', level: 'Experienced', icon: <FiGlobe /> },
-    { name: 'React', level: 'Intermediate', icon: <FiCode /> },
+    { name: 'React', level: 'Experienced', icon: <FiCode /> },
     { name: 'Next.js', level: 'Intermediate', icon: <FiServer /> },
     { name: 'CloudFlare', level: 'Intermediate', icon: <FiGlobe /> },
     { name: 'Resend', level: 'Intermediate', icon: <FiLayout /> },

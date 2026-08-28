@@ -36,6 +36,7 @@ const About = () => {
                 alt="Darsh Patel"
                 fill
                 sizes="(min-width: 768px) 20rem, 16rem"
+                loading="eager"
                 style={{ objectFit: 'cover' }}
                 className="hover:scale-105 transition-transform duration-500"
               />
@@ -60,12 +61,11 @@ const About = () => {
                 className="bg-background-dark/40 p-5 rounded-xl border border-primary/10 hover:border-primary/30 transition-all duration-300"
               >
                 <div className="flex items-center mb-3">
-                  <FiBook className="text-primary text-2xl mr-3" />
-                  <h3 className="text-lg font-medium">Education</h3>
+                  <FiAward className="text-primary text-2xl mr-3" />
+                  <h3 className="text-lg font-medium">Job</h3>
                 </div>
-                <p className="font-medium">B.S. Computer Science</p>
-                <p className="text-text-secondary text-sm mb-1">(In progress)</p>
-                <p className="text-text-secondary text-sm">University of Maryland Baltimore County</p>
+                <p className="font-medium">Software Engineer</p>
+                <p className="text-text-secondary text-sm">Unison</p>
               </motion.div>
               
               <motion.div 
@@ -76,12 +76,11 @@ const About = () => {
                 className="bg-background-dark/40 p-5 rounded-xl border border-primary/10 hover:border-primary/30 transition-all duration-300"
               >
                 <div className="flex items-center mb-3">
-                  <FiAward className="text-primary text-2xl mr-3" />
-                  <h3 className="text-lg font-medium">Job</h3>
+                  <FiBook className="text-primary text-2xl mr-3" />
+                  <h3 className="text-lg font-medium">Education</h3>
                 </div>
-                <p className="font-medium">Software Engineer</p>
-                <p className="text-text-secondary text-sm mb-1">(Start June 8th)</p>
-                <p className="text-text-secondary text-sm">Unison</p>
+                <p className="font-medium">B.S. Computer Science</p>
+                <p className="text-text-secondary text-sm">University of Maryland Baltimore County</p>
               </motion.div>
             </div>
 
@@ -93,13 +92,12 @@ const About = () => {
               viewport={{ once: true }}
             >
               <p className="text-text-primary mb-4 leading-relaxed">
-                I am a current senior at the University of Maryland, Baltimore County. 
-                On May 21st 2026, I will *hopefully* be graduating with a Bachelor&apos;s of Science in Computer Science,
+                I am currently a Remote, Full-Time Software Engineer at Unison, on the Bidscale Team, focusing on Frontend development. 
+                I am also an alumni of the University of Maryland, Baltimore County, having graduated with a Bachelor&apos;s of Science in Computer Science,
                 with a focused track in AI/Machine Learning, with Cum Laude honors.
               </p>
               <p className="text-text-primary leading-relaxed">
-                After graduating from UMBC on May 21st, I accepted an offer to start on June 8th as a remote 
-                Full-Time Software Engineer at Unison. I am also an AWS Certified Cloud Practitioner,
+                I am also an AWS Certified Cloud Practitioner,
                 and overall I have a strong passion for building impactful web and software experiences.
               </p>
             </motion.div>
