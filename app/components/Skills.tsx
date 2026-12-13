@@ -1,128 +1,88 @@
-'use client';
-
-import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
-import { 
-  FiCode, 
-  FiServer, 
-  FiGlobe, 
-  FiLayers, 
-  FiLayout, 
-  FiTool 
-} from 'react-icons/fi';
-
-interface Skill {
-  name: string;
-  level: 'Beginner' | 'Intermediate' | 'Experienced';
-  icon: ReactNode;
-}
-
-const skills: Record<string, Skill[]> = {
-  'Languages & Tools': [
-    { name: 'TypeScript', level: 'Experienced', icon: <FiLayers /> },
-    { name: 'GraphQL', level: 'Experienced', icon: <FiLayers /> },
-    { name: 'Python', level: 'Experienced', icon: <FiCode /> },
-    { name: 'C#', level: 'Intermediate', icon: <FiCode /> },
-    { name: 'MySQL', level: 'Intermediate', icon: <FiCode /> },
-    { name: 'HTML/CSS', level: 'Intermediate', icon: <FiLayout /> },
-    { name: 'JavaScript', level: 'Intermediate', icon: <FiCode /> },
-    { name: 'C++', level: 'Intermediate', icon: <FiCode /> },
-  ],
-  'Frameworks & Cloud': [
-    { name: 'AWS Cloud', level: 'Experienced', icon: <FiGlobe /> },
-    { name: 'React', level: 'Experienced', icon: <FiCode /> },
-    { name: 'Next.js', level: 'Intermediate', icon: <FiServer /> },
-    { name: 'CloudFlare', level: 'Intermediate', icon: <FiGlobe /> },
-    { name: 'Resend', level: 'Intermediate', icon: <FiLayout /> },
-    { name: 'React Native', level: 'Beginner', icon: <FiLayout /> },
-    { name: 'Docker', level: 'Beginner', icon: <FiTool /> },
-    { name: 'Digital Ocean', level: 'Beginner', icon: <FiServer /> },
-  ],
-};
-
-const getLevelColor = (level: Skill['level']) => {
-  switch (level) {
-    case 'Beginner':
-      return 'bg-blue-400/20 text-blue-400';
-    case 'Intermediate':
-      return 'bg-yellow-400/20 text-yellow-400';
-    case 'Experienced':
-      return 'bg-green-400/20 text-green-400';
-    default:
-      return 'bg-primary/20 text-primary';
-  }
-};
-
-const Skills = () => {
+import type { IconType } from "react-icons";
+import { FiCode, FiLayout, FiCloud, FiDatabase, FiTool } from "react-icons/fi";
+import PageHeading from "./PageHeading";
+const categories: {
+  title: string;
+  description: string;
+  icon: IconType;
+  items: string[];
+}[] = [
+  {
+    title: "Frontend",
+    description: "Interfaces and web experiences",
+    icon: FiLayout,
+    items: [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "Next.js",
+      "HTML/CSS",
+      "Tailwind CSS",
+      "React Native",
+    ],
+  },
+  {
+    title: "Backend & data",
+    description: "Services, APIs, and persistence",
+    icon: FiDatabase,
+    items: ["GraphQL", "Python", "C#", ".NET", "MySQL", "Amazon DynamoDB"],
+  },
+  {
+    title: "Cloud & infrastructure",
+    description: "Serverless applications and deployment",
+    icon: FiCloud,
+    items: [
+      "AWS Cloud",
+      "AWS Lambda",
+      "Amazon S3",
+      "Amazon Cognito",
+      "Amazon EventBridge",
+      "CloudFlare",
+      "Digital Ocean",
+    ],
+  },
+  {
+    title: "Languages & tooling",
+    description: "Supporting the development workflow",
+    icon: FiTool,
+    items: ["C++", "Git", "Docker", "Resend"],
+  },
+];
+export default function Skills() {
   return (
-    <section id="skills" className="py-20 md:py-32 bg-background-dark/20">
-      <div className="container mx-auto px-4">
-        {/* section header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <p className="text-text-secondary text-lg mb-2">Explore My</p>
-          <h2 className="text-3xl md:text-4xl font-bold">Skills</h2>
-          <div className="w-16 h-1 bg-primary/50 mx-auto mt-4 rounded-full"></div>
-        </motion.div>
-
-        {/* skills grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {Object.entries(skills).map(([category, skillList], categoryIndex) => (
-            <motion.div
-              key={category}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: categoryIndex * 0.2 }}
-              viewport={{ once: true }}
-              className="bg-background-dark/40 p-6 rounded-2xl border border-primary/10"
-            >
-              <h3 className="text-xl font-bold mb-6 inline-block border-b-2 border-primary/30 pb-2">
-                {category}
-              </h3>
-
-              {/* single or 2 columns, depending on screen size */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {skillList.map((skill, skillIndex) => (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3, delay: 0.1 + skillIndex * 0.05 }}
-                    viewport={{ once: true }}
-                    whileHover={{ y: -3 }}
-                    className="p-4 rounded-xl bg-background-dark/60 border border-primary/5 hover:border-primary/20 transition-all group flex items-start gap-3"
-                  >
-                    {/* icon container */}
-                    <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-all shrink-0">
-                      {skill.icon}
-                    </div>
-
-                    {/* text area */}
-                    <div>
-                      <h4 className="font-medium text-sm md:text-base">{skill.name}</h4>
-                      <span 
-                        className={`
-                          text-xs px-2 py-1 rounded-full inline-block mt-1 whitespace-nowrap
-                          ${getLevelColor(skill.level)}
-                        `}
-                      >
-                        {skill.level}
-                      </span>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+    <section className="page-shell" id="skills">
+      <PageHeading
+        eyebrow="Technical toolkit"
+        title="Skills & technologies"
+        description="The tools I use across frontend development, backend services, and cloud infrastructure."
+      />
+      <div className="skills-intro">
+        <FiCode aria-hidden="true" />
+        <p>
+          My current work centers on{" "}
+          <strong>React, TypeScript, and GraphQL</strong>, supported by
+          serverless AWS services.
+        </p>
+      </div>
+      <div className="skill-categories">
+        {categories.map(({ title, description, icon: Icon, items }) => (
+          <div key={title} className="skill-category">
+            <div className="skill-category-heading">
+              <Icon aria-hidden="true" />
+            </div>
+            <h2>{title}</h2>
+            <p>{description}</p>
+            <ul>
+              {items.map((name) => (
+                <li key={name}>
+                  <span aria-hidden="true" />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );
-};
-
-export default Skills;
+}

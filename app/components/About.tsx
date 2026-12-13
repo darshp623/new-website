@@ -1,111 +1,69 @@
-'use client';
+import Image from "next/image";
+import Link from "next/link";
+import { FiArrowUpRight, FiBookOpen, FiAward } from "react-icons/fi";
+import PageHeading from "./PageHeading";
 
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import { FiBook, FiAward } from 'react-icons/fi';
-
-const About = () => {
+export default function About() {
   return (
-    <section id="about" className="py-20 md:py-32">
-      <div className="container mx-auto px-4">
-        {/* section header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <p className="text-text-secondary text-lg mb-2">Get to Know More</p>
-          <h2 className="text-3xl md:text-4xl font-bold">About Me</h2>
-          <div className="w-16 h-1 bg-primary/50 mx-auto mt-4 rounded-full"></div>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          {/* image side */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="flex justify-center"
-          >
-            <div className="relative w-64 h-80 md:w-80 md:h-96 overflow-hidden rounded-2xl shadow-xl">
-              <Image
-                src="/darsh.jpg"
-                alt="Darsh Patel"
-                fill
-                sizes="(min-width: 768px) 20rem, 16rem"
-                loading="eager"
-                style={{ objectFit: 'cover' }}
-                className="hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0"></div>
-            </div>
-          </motion.div>
-
-          {/* text side */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-          >
-            {/* education cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                viewport={{ once: true }}
-                className="bg-background-dark/40 p-5 rounded-xl border border-primary/10 hover:border-primary/30 transition-all duration-300"
-              >
-                <div className="flex items-center mb-3">
-                  <FiAward className="text-primary text-2xl mr-3" />
-                  <h3 className="text-lg font-medium">Job</h3>
-                </div>
-                <p className="font-medium">Software Engineer</p>
-                <p className="text-text-secondary text-sm">Unison</p>
-              </motion.div>
-              
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                viewport={{ once: true }}
-                className="bg-background-dark/40 p-5 rounded-xl border border-primary/10 hover:border-primary/30 transition-all duration-300"
-              >
-                <div className="flex items-center mb-3">
-                  <FiBook className="text-primary text-2xl mr-3" />
-                  <h3 className="text-lg font-medium">Education</h3>
-                </div>
-                <p className="font-medium">B.S. Computer Science</p>
-                <p className="text-text-secondary text-sm">University of Maryland Baltimore County</p>
-              </motion.div>
-            </div>
-
-            {/* description */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <p className="text-text-primary mb-4 leading-relaxed">
-                I am currently a Remote, Full-Time Software Engineer at Unison, on the Bidscale Team, focusing on Frontend development. 
-                I am also an alumni of the University of Maryland, Baltimore County, having graduated with a Bachelor&apos;s of Science in Computer Science,
-                with a focused track in AI/Machine Learning, with Cum Laude honors.
-              </p>
-              <p className="text-text-primary leading-relaxed">
-                I am also an AWS Certified Cloud Practitioner,
-                and overall I have a strong passion for building impactful web and software experiences.
-              </p>
-            </motion.div>
-          </motion.div>
+    <section className="page-shell" id="about">
+      <PageHeading
+        eyebrow="A little background"
+        title="About me"
+        description="My work, education, and interests in software engineering"
+      />
+      <div className="about-layout">
+        <div className="about-photo">
+          <Image
+            src="/darsh.jpg"
+            alt="Darsh Patel"
+            fill
+            sizes="(min-width: 901px) 360px, (min-width: 601px) 320px, 85vw"
+            className="object-cover"
+            preload
+          />
+        </div>
+        <div className="about-copy">
+          <h2>Frontend-focused, full-stack engineering</h2>
+          <p>
+            I’m a full-time, remote Software Engineer at Unison on the Bidscale
+            team. My primary focus is frontend development, with additional
+            backend responsibilities. I build features using React, TypeScript,
+            and GraphQL, and work with AWS services to support the application.
+          </p>
+          <p>
+            I independently deliver epics and present live product
+            demonstrations during sprint reviews. I’ve also started an ongoing
+            architecture documentation initiative to support knowledge sharing
+            and developer onboarding.
+          </p>
+          <p>
+            I enjoy building impactful web and software experiences, bringing
+            together my interests in interfaces, cloud development, and AI.
+          </p>
+          <Link className="text-action" href="/experience">
+            Explore my experience <FiArrowUpRight />
+          </Link>
+        </div>
+      </div>
+      <div className="about-facts">
+        <div>
+          <FiBookOpen aria-hidden="true" />
+          <div>
+            <p className="eyebrow">Education</p>
+            <h3>B.S. Computer Science</h3>
+            <p>University of Maryland, Baltimore County</p>
+            <p>AI / Machine Learning track · Cum Laude</p>
+          </div>
+        </div>
+        <div>
+          <FiAward aria-hidden="true" />
+          <div>
+            <p className="eyebrow">Certification</p>
+            <h3>AWS Certified Cloud Practitioner</h3>
+            <p>A foundation in cloud services and infrastructure</p>
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

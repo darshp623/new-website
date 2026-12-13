@@ -1,121 +1,88 @@
-'use client';
-
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { FiMenu, FiX } from 'react-icons/fi';
-
-const navItems = ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Contact'];
-
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
+export const navItems = [
+  "Home",
+  "About",
+  "Skills",
+  "Experience",
+  "Projects",
+  "Contact",
+];
+export const navHref = (item: string) =>
+  item === "Home" ? "/" : `/${item.toLowerCase()}`;
+export default function Navbar() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
+    if (!open) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
       }
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [open]);
   return (
-    <header 
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? 'bg-background-dark/80 backdrop-blur-sm py-3' : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="container mx-auto px-4 flex justify-between items-center">
-        <Link href="/" className="flex items-center">
-          <motion.span
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-primary text-xl font-bold"
-          >
-            Darsh Patel
-          </motion.span>
+    <header className="site-header">
+      <div className="header-inner">
+        <Link href="/" className="brand" onClick={() => setOpen(false)}>
+          Darsh Patel
         </Link>
-
-        {/* desktop nav */}
-        <nav className="hidden md:flex space-x-8">
-          {navItems.map((item, index) => (
-            <motion.div
+        <nav aria-label="Main navigation" className="desktop-nav">
+          {navItems.map((item) => (
+            <Link
               key={item}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              href={navHref(item)}
+              aria-current={pathname === navHref(item) ? "page" : undefined}
             >
-              <Link 
-                href={item === 'Home' ? '/' : `/${item.toLowerCase()}`}
-                className="text-text-primary hover:text-primary transition-colors"
-              >
-                {item}
-              </Link>
-            </motion.div>
+              {item}
+            </Link>
           ))}
         </nav>
-
-        {/* mobile menu button */}
-        <button 
-          className="md:hidden text-text-primary focus:outline-none" 
-          onClick={toggleMenu}
-          aria-label="Toggle menu"
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="nav-resume"
         >
-          {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+          Résumé <FiArrowUpRight />
+        </a>
+        <button
+          ref={trigger}
+          className="menu-toggle"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+        >
+          {open ? <FiX /> : <FiMenu />}
         </button>
       </div>
-
-      {/* mobile menu */}
-      <motion.div 
-        className={`md:hidden fixed top-[60px] right-0 h-screen w-[70%] bg-background-dark/95 backdrop-blur-md z-40 transition-all duration-300`}
-        initial={{ x: '100%' }}
-        animate={{ x: isOpen ? 0 : '100%' }}
-        transition={{ type: 'tween', duration: 0.3 }}
-      >
-        <div className="flex flex-col p-5 space-y-6 mt-6">
+      {open && (
+        <nav
+          id="mobile-navigation"
+          className="mobile-nav"
+          aria-label="Mobile navigation"
+        >
           {navItems.map((item, index) => (
-            <motion.div
+            <Link
               key={item}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: isOpen ? 1 : 0, x: isOpen ? 0 : 20 }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
+              href={navHref(item)}
+              aria-current={pathname === navHref(item) ? "page" : undefined}
+              onClick={() => setOpen(false)}
             >
-              <Link 
-                href={item === 'Home' ? '/' : `/${item.toLowerCase()}`}
-                className="text-xl text-text-primary hover:text-primary block py-2"
-                onClick={toggleMenu}
-              >
-                {item}
-              </Link>
-            </motion.div>
+              <span>0{index}</span>
+              {item}
+            </Link>
           ))}
-        </div>
-      </motion.div>
-      
-      {/* overlay */}
-      {isOpen && (
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.5 }}
-          exit={{ opacity: 0 }}
-          className="md:hidden fixed inset-0 bg-black z-30"
-          onClick={toggleMenu}
-        />
+        </nav>
       )}
     </header>
   );
-};
-
-export default Navbar;
+}

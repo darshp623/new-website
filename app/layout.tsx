@@ -5,17 +5,19 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { StarsBackground } from "./components/stars-background";
+import MotionProvider from "./components/MotionProvider";
 import CursorTrail from "./components/CursorTrail";
 
 const poppins = Poppins({
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
-  display: 'swap',
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Darsh Patel | Personal Portfolio",
-  description: "Darsh Patel's personal portfolio showcasing skills, projects, and experiences",
+  description:
+    "Darsh Patel's personal portfolio showcasing skills, projects, and experiences",
   keywords: "Darsh Patel, portfolio, web developer, computer science, UMBC",
   authors: [{ name: "Darsh Patel" }],
   icons: {
@@ -23,8 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport = { width: 'device-width', initialScale: 1 };
-
+export const viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({
   children,
@@ -34,13 +35,18 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
       <body className={`${poppins.className} antialiased relative`}>
-        <StarsBackground className="z-0" /> {/* Add the background */}
-        <CursorTrail />
-        <Navbar />
-        <main className="relative z-10"> {/* Ensure content is above background */}
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <a className="skip-link" href="#main-content">
+            Skip to content
+          </a>
+          <StarsBackground className="z-0" />
+          <CursorTrail />
+          <Navbar />
+          <main id="main-content" className="relative z-10">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

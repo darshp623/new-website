@@ -1,118 +1,75 @@
-'use client';
+import Link from "next/link";
+import Image from "next/image";
+import {
+  FiArrowDown,
+  FiArrowUpRight,
+  FiGithub,
+  FiLinkedin,
+} from "react-icons/fi";
 
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import Image from 'next/image';
-import { FiLinkedin, FiGithub } from 'react-icons/fi';
-
-const Hero = () => {
+export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-4 py-16 md:py-24">
-      <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-        {/* text content */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="order-2 md:order-1 text-center md:text-left"
-        >
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-text-secondary text-lg mb-2"
-          >
-            Hello, I&apos;m
-          </motion.p>
-          
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4"
-          >
-            Darsh Patel
-          </motion.h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-            className="text-text-secondary text-xl md:text-2xl mb-6"
-          >
-            Software Engineer
-          </motion.p>
-          
-          {/* buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.9 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
-          >
-            <Link 
-              href="/resume.pdf" 
-              target="_blank"
-              className="btn-special"
-            >
-              Download CV
-            </Link>
-            
-            <Link 
-              href="/contact"
-              className="btn-special"
-            >
-              Contact Info
-            </Link>
-          </motion.div>
-          
-          {/* social links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 1.1 }}
-            className="flex gap-4 mt-8 justify-center md:justify-start"
-          >
-            <Link 
-              href="https://www.linkedin.com/in/darshp623/" 
-              target="_blank"
-              className="text-text-primary hover:text-primary transition-all duration-300"
-              aria-label="LinkedIn"
-            >
-              <FiLinkedin size={28} />
-            </Link>
-            <Link 
-              href="https://github.com/darshp623/" 
-              target="_blank"
-              className="text-text-primary hover:text-primary transition-all duration-300"
-              aria-label="GitHub"
-            >
-              <FiGithub size={28} />
-            </Link>
-          </motion.div>
-        </motion.div>
-        
-        {/* profile pic */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="order-1 md:order-2 flex justify-center"
-        >
-          <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary">
+    <section className="hero page-shell">
+      <div className="hero-main">
+        <div className="hero-portrait">
+          <div className="portrait-frame">
             <Image
               src="/darsh_pfp.png"
               alt="Darsh Patel"
               fill
-              sizes="(min-width: 768px) 20rem, 16rem"
-              style={{ objectFit: 'cover' }}
-              priority
+              sizes="(max-width: 600px) 160px, 200px"
+              className="object-cover"
+              preload
             />
           </div>
-        </motion.div>
+        </div>
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <span className="status-dot" /> Unison · Bidscale team
+          </p>
+          <h1>
+            Darsh <span>Patel</span>
+          </h1>
+          <p className="hero-role">Software Engineer</p>
+          <p className="hero-intro">
+            I build frontend-focused, full-stack features with React,
+            TypeScript, GraphQL, and AWS. Currently working remotely on the
+            Bidscale team at Unison.
+          </p>
+          <div className="hero-actions">
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-special"
+            >
+              Download CV <FiArrowDown />
+            </a>
+            <Link href="/contact" className="btn-outline">
+              Get in touch <FiArrowUpRight />
+            </Link>
+          </div>
+          <div className="hero-socials">
+            <a
+              href="https://github.com/darshp623/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FiGithub /> GitHub <FiArrowUpRight />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/darshp623/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FiLinkedin /> LinkedIn <FiArrowUpRight />
+            </a>
+          </div>
+          <Link className="hero-experience" href="/experience">
+            Explore my experience <FiArrowUpRight />
+          </Link>
+        </div>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}
